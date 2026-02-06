@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,7 @@ Route::get('/', function () {
 
     Route::get('/login', [LoginController::class, 'index'])->name('login');
     Route::post('/login', [LoginController::class, 'store']);
+    Route::post('/logout', [LogoutController::class, 'store'])->name('logout');
 
     Route::get('/muro', [PostController::class, 'index'])->name('posts.index')->middleware('auth');
     //middleware sirve para autenticar y personas sin cuenta no puedan accseder a ciertas rutas amenos que esten logueados
